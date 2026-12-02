@@ -5,6 +5,10 @@ on:
     branches:
       - "ver/**"
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,6 +16,8 @@ jobs:
     permissions:
       contents: write
     env:
+      MC_VERSION: "26.3"
+      SANDRONE_API_URL: https://yoimiya.serlith.net
       BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - name: Checkout repository
@@ -39,39 +45,21 @@ jobs:
       - name: Create Paperclip Jar
         run: ./gradlew createPaperclipJar --stacktrace
 
-      - name: Prepare release notes and artifacts
+      - name: Upload Pufferfish
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pufferfish ${{ env.MC_VERSION }}
+          path: ./pufferfish-server/build/libs/pufferfish-paperclip-*.jar
+
+      - name: Release on GitHub
         run: |
           chmod +x ./scripts/prepareRelease.sh
           ./scripts/prepareRelease.sh
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
-          BUILD_NUMBER: ${{ env.BUILD_NUMBER }}
 
-      - name: Upload Pufferfish
-        uses: actions/upload-artifact@main
-        with:
-          name: Pufferfish 26.3
-          path: ./pufferfish-server/build/libs/pufferfish-paperclip-*.jar
-
-      - name: Release Pufferfish
-        uses: softprops/action-gh-release@master
-        with:
-          name: "🐡 Puffernot 26.3 (Build ${{ env.BUILD_NUMBER }})"
-          tag_name: "ver-26.3"
-          files: |
-            ./pufferfish-server/build/libs/pufferfish-paperclip-*.jar
-            ./pufferfish-api/build/libs/pufferfish-api-*.jar
-          body_path: "./RELEASE.md"
-          token: "${{ secrets.GITHUB_TOKEN }}"
-          target_commitish: "${{ github.sha }}"
-          draft: false
-          prerelease: false
-
-      - name: Publish Pufferfish Version
-        uses: fjogeleit/http-request-action@v1
-        with:
-          url: https://version.serlith.net/api/v1/project/submit
-          method: 'POST'
-          customHeaders: '{"Content-Type": "application/json", "X-API-Token": "${{ secrets.VERSION_TOKEN }}"}'
-          data: '{ "software": "pufferfish", "version": "26.3", "build": ${{ env.BUILD_NUMBER }} }'
+      - name: Publish to Yoimiya
+        run: ./gradlew :pufferfish-server:publishToSandrone --stacktrace
+        env:
+          SANDRONE_API_TOKEN: ${{ secrets.SANDRONE_API_TOKEN }}
