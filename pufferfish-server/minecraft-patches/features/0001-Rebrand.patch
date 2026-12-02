@@ -47,10 +47,10 @@ index a6d9b95c42926754acd2e54e7af7ade3f7d2c322..56ae61bfa624ce14eebfb419bc6d3f8b
              Bootstrap.bootStrap();
              Bootstrap.validate();
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 7517b872794f3bbe556f3abbeb294f426c8da899..d49cae08003601e7f92b4ce429016c04d7ab7f91 100644
+index f313fcd002b6cc47a2397bf65a8ce1dfee2c41ec..e5931b40f01980627e99156e962a3ab77c065337 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1282,7 +1282,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1284,7 +1284,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // Paper end - Add onboarding message for initial server start
              // Paper start - Improve outdated version checking
              if (System.getProperty("paper.disableStartupVersionCheck") == null && io.papermc.paper.configuration.GlobalConfiguration.get().updateChecker.enabled) {
