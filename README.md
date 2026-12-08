@@ -74,4 +74,3 @@ All other files are licensed under MIT.
 
 ## Additional Credits
 1. PurpurMC for their paperweight setup
-2. Winds-Studio for their [auto-release script](https://github.com/Winds-Studio/Leaf/blob/ver/1.21.5/scripts/prepareRelease.sh)

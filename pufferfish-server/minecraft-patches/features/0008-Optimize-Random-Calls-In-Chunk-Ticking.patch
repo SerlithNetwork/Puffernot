@@ -34,24 +34,24 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 8abc4e9e403ebe2cce2f3d6aaf394c331dfe7900..55b5a843cc7285a8be91d19c92626f77cba16297 100644
+index 75ff91b130326780c77390ddb928f1a68fa1a810..6430dbf022380c2a4a70f9ac77d158c79d5f1e5e 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -1054,7 +1054,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1052,7 +1052,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          int minZ = chunkPos.getMinBlockZ();
          ProfilerFiller profiler = Profiler.get();
          profiler.push("thunder");
--        if (!this.paperConfig().environment.disableThunder && raining && this.isThundering() && this.spigotConfig.thunderChance > 0 && this.random.nextInt(this.spigotConfig.thunderChance) == 0) { // Spigot // Paper - Option to disable thunder
-+        if (!this.paperConfig().environment.disableThunder && raining && this.isThundering() && this.spigotConfig.thunderChance > 0 && /*this.random.nextInt(this.spigotConfig.thunderChance) == 0*/ chunk.pufferfish$shouldDoLightning(this.random)) { // Spigot // Paper - Option to disable thunder // Pufferfish - replace random with shouldDoLightning
+-        if (!this.paperConfig().environment.disableThunder && raining && this.isThundering() && this.paperConfig().environment.thunderChance > 0 && this.random.nextInt(this.paperConfig().environment.thunderChance) == 0) { // Spigot // Paper - Option to disable thunder
++        if (!this.paperConfig().environment.disableThunder && raining && this.isThundering() && this.paperConfig().environment.thunderChance > 0 && /*this.random.nextInt(this.paperConfig().environment.thunderChance) == 0*/ chunk.pufferfish$shouldDoLightning(this.random)) { // Spigot // Paper - Option to disable thunder // Pufferfish - replace random with shouldDoLightning
              BlockPos pos = this.findLightningTargetAround(this.getBlockRandomPos(minX, 0, minZ, 15));
              if (this.isRainingAt(pos)) {
                  DifficultyInstance difficulty = this.getCurrentDifficultyAt(pos);
 diff --git a/net/minecraft/world/level/chunk/LevelChunk.java b/net/minecraft/world/level/chunk/LevelChunk.java
-index 76dae652c910e36c860791a8285bd9fee466d5b9..b557f66579697e0b2ce385ed5f1de2f57312f825 100644
+index e78a5ff643ca4b6cec124444798f97babd3c23df..cec4d8ec49601e6c5eb65f8ead7067fee9dca31b 100644
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -129,6 +129,18 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
-     private final boolean debug;
+@@ -128,6 +128,18 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+     private final int maxSection;
      private final BlockState defaultBlockState;
  
 +    // Pufferfish start - instead of using a random every time the chunk is ticked, define when lightning strikes preemptively
@@ -59,7 +59,7 @@ index 76dae652c910e36c860791a8285bd9fee466d5b9..b557f66579697e0b2ce385ed5f1de2f5
 +    // shouldDoLightning compiles down to 29 bytes, which with the default of 35 byte inlining should guarantee an inline
 +    public final boolean pufferfish$shouldDoLightning(final net.minecraft.util.RandomSource random) {
 +        if (this.pufferfish$lightningTick-- <= 0) {
-+            this.pufferfish$lightningTick = random.nextInt(this.level.spigotConfig.thunderChance) << 1;
++            this.pufferfish$lightningTick = random.nextInt(this.level.paperConfig().environment.thunderChance) << 1;
 +            return true;
 +        }
 +        return false;
@@ -69,8 +69,8 @@ index 76dae652c910e36c860791a8285bd9fee466d5b9..b557f66579697e0b2ce385ed5f1de2f5
      @Override
      public final BlockState moonrise$getBlock(final int x, final int y, final int z) {
          return this.getBlockStateFinal(x, y, z);
-@@ -176,6 +188,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
-         this.debug = !empty && this.level.isDebug();
+@@ -174,6 +186,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+         final boolean empty = ((Object)this instanceof EmptyLevelChunk);
          this.defaultBlockState = empty ? VOID_AIR_BLOCKSTATE : AIR_BLOCKSTATE;
          // Paper end - get block chunk optimisation
 +        this.pufferfish$lightningTick = new java.util.Random().nextInt(100000) << 1; // Pufferfish - initialize lightning tick

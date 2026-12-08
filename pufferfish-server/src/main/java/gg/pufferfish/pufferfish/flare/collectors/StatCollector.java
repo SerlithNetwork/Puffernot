@@ -6,7 +6,7 @@ import co.technove.flare.live.category.GraphCategory;
 import co.technove.flare.live.formatter.DataFormatter;
 import com.sun.management.OperatingSystemMXBean;
 import org.jspecify.annotations.NullMarked;
-import oshi.SystemInfo;
+import oshi.spi.SystemInfoFactory;
 import oshi.hardware.CentralProcessor;
 
 import java.lang.management.ManagementFactory;
@@ -28,7 +28,7 @@ public class StatCollector extends LiveCollector {
         this.interval = Duration.ofSeconds(5);
 
         this.bean = (OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
-        this.processor = new SystemInfo().getHardware().getProcessor();
+        this.processor = SystemInfoFactory.create().getHardware().getProcessor();
     }
 
     @Override

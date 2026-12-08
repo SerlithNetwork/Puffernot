@@ -5,23 +5,23 @@ Subject: [PATCH] Add Command And Config
 
 
 diff --git a/net/minecraft/server/ReloadableServerResources.java b/net/minecraft/server/ReloadableServerResources.java
-index 4b7cb2ba2e1f05d73768e62bb93cd129514166d0..350ce5c17891198933e5c5dbcf4fa43abe8b3dc4 100644
+index 6f1adda197ac593841bc565d1ca3db30ac1b6b69..03275bcda80e9941202d95f1ef7c260e923200cc 100644
 --- a/net/minecraft/server/ReloadableServerResources.java
 +++ b/net/minecraft/server/ReloadableServerResources.java
-@@ -45,6 +45,8 @@ public class ReloadableServerResources {
-         this.commands = new Commands(commandSelection, CommandBuildContext.simple(loadingContext.lookupWithUpdatedTags(), enabledFeatures), true); // Paper - Brigadier Command API - use modern alias registration
-         io.papermc.paper.command.brigadier.PaperCommands.INSTANCE.setDispatcher(this.commands, CommandBuildContext.simple(loadingContext.lookupWithUpdatedTags(), enabledFeatures)); // Paper - Brigadier Command API
-         io.papermc.paper.command.PaperCommands.registerCommands(); // Paper
+@@ -51,6 +51,8 @@ public class ReloadableServerResources {
+             CommandBuildContext.simple(enabledFeatures)
+         );
+         io.papermc.paper.command.PaperCommands.registerCommands();
 +        gg.pufferfish.pufferfish.PufferfishCommand.init(); // Pufferfish - Config and command
 +        gg.pufferfish.pufferfish.flare.FlareCommand.init(); // Pufferfish - Config and command
-         this.advancements = new ServerAdvancementManager(loadingContext.lookupWithUpdatedTags());
-         this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, this.commands.getDispatcher());
-     }
+         // Paper - Brigadier Command API - use modern alias registration
+         this.advancements = new ServerAdvancementManager(fullRegistries);
+         this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, fullRegistries, enabledFeatures, this.commands.parseBox());
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 68675926ee85f738b3693a76fc29b80b80c717ed..696889d73354f6eae0262c53d4c94c70fbac2967 100644
+index cf8c0249b89147d49f887b0659ec2229b66fe1c4..019c57907b35d9e4b2f6266ee0c7a8f7bffd1b0f 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -251,6 +251,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -253,6 +253,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          this.server.spark.registerCommandBeforePlugins(this.server); // Paper - spark
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now

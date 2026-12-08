@@ -22,7 +22,8 @@ import net.minecraft.server.MinecraftServer;
 import org.bukkit.Bukkit;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-import oshi.SystemInfo;
+import oshi.spi.SystemInfoFactory;
+import oshi.spi.SystemInfoProvider;
 import oshi.hardware.CentralProcessor;
 import oshi.hardware.GlobalMemory;
 import oshi.hardware.HardwareAbstractionLayer;
@@ -93,9 +94,9 @@ public class ProfilingManager {
         }
 
         try {
-            OperatingSystem os = new SystemInfo().getOperatingSystem();
+            SystemInfoProvider systemInfo = SystemInfoFactory.create();
 
-            SystemInfo systemInfo = new SystemInfo();
+            OperatingSystem os = systemInfo.getOperatingSystem();
             HardwareAbstractionLayer hardware = systemInfo.getHardware();
 
             CentralProcessor processor = hardware.getProcessor();

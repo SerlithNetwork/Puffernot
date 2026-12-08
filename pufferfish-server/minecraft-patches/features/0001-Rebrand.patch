@@ -5,7 +5,7 @@ Subject: [PATCH] Rebrand
 
 
 diff --git a/net/minecraft/CrashReport.java b/net/minecraft/CrashReport.java
-index aad550288b63f7bdedab72e2c94a011a3566986d..65dfd3729478be2a5a73bfda1e1f4b55b1372a7e 100644
+index e5fce450df14da02463d1db5163f16b9d722f809..f58926b71ebdc2480d2026ac1bbdf19455f0b56d 100644
 --- a/net/minecraft/CrashReport.java
 +++ b/net/minecraft/CrashReport.java
 @@ -30,6 +30,7 @@ public class CrashReport {
@@ -35,22 +35,22 @@ index aad550288b63f7bdedab72e2c94a011a3566986d..65dfd3729478be2a5a73bfda1e1f4b55
  
      public SystemReport getSystemReport() {
 diff --git a/net/minecraft/server/Main.java b/net/minecraft/server/Main.java
-index a6d9b95c42926754acd2e54e7af7ade3f7d2c322..56ae61bfa624ce14eebfb419bc6d3f8b8d092aa3 100644
+index 032ccddc1faaf7e317142ef640e108433e0a689c..03d165392322ebe4302f9c23ef47a7242680bb23 100644
 --- a/net/minecraft/server/Main.java
 +++ b/net/minecraft/server/Main.java
-@@ -110,6 +110,7 @@ public class Main {
-                 JvmProfiler.INSTANCE.start(Environment.SERVER);
+@@ -112,6 +112,7 @@ public class Main {
              }
  
+             io.papermc.paper.configuration.PaperConfigurationsInitializer.load(options); // Paper - load the early global config fields before anything that needs them
 +            me.biquaternions.spark.common.SparkStyleProvider.getInstance().register(gg.pufferfish.pufferfish.PufferfishSparkStyle::new); // Pufferfish
              io.papermc.paper.plugin.PluginInitializerManager.load(options); // Paper
              Bootstrap.bootStrap();
              Bootstrap.validate();
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index f313fcd002b6cc47a2397bf65a8ce1dfee2c41ec..e5931b40f01980627e99156e962a3ab77c065337 100644
+index 3f517b8c8aececd3170e5a8a4c33aca746551488..f14f56f0af999c095df17fe0e2ce69f0836ff970 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1284,7 +1284,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1289,7 +1289,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              // Paper end - Add onboarding message for initial server start
              // Paper start - Improve outdated version checking
              if (System.getProperty("paper.disableStartupVersionCheck") == null && io.papermc.paper.configuration.GlobalConfiguration.get().updateChecker.enabled) {

@@ -27,10 +27,10 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 diff --git a/io/papermc/paper/entity/activation/ActivationRange.java b/io/papermc/paper/entity/activation/ActivationRange.java
-index 829f7685904fd741e00403647ae76d32275c34a3..9f6bf69b142ac883632bc7fa321822ca9e3145df 100644
+index b06a03d8bc7f9abf536592eadc34cb59b327951e..99c8c09128d92fa74dd46f0d3f228817954d4870 100644
 --- a/io/papermc/paper/entity/activation/ActivationRange.java
 +++ b/io/papermc/paper/entity/activation/ActivationRange.java
-@@ -166,6 +166,23 @@ public final class ActivationRange {
+@@ -165,6 +165,23 @@ public final class ActivationRange {
                  }
  
                  ActivationRange.activateEntity(entity);
@@ -54,7 +54,7 @@ index 829f7685904fd741e00403647ae76d32275c34a3..9f6bf69b142ac883632bc7fa321822ca
              }
          }
      }
-@@ -177,11 +194,11 @@ public final class ActivationRange {
+@@ -176,11 +193,11 @@ public final class ActivationRange {
       */
      private static void activateEntity(final Entity entity) {
          if (MinecraftServer.currentTick > entity.activatedTick) {
@@ -69,10 +69,10 @@ index 829f7685904fd741e00403647ae76d32275c34a3..9f6bf69b142ac883632bc7fa321822ca
              }
          }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 55b5a843cc7285a8be91d19c92626f77cba16297..cb72beb6397161287cdacd9e40417d7030ecabf4 100644
+index 6430dbf022380c2a4a70f9ac77d158c79d5f1e5e..a353905eb4ed13fb88d7cc872ce9e7e1c00c859a 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -895,6 +895,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -891,6 +891,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
              this.entityTickList
                  .forEach(
                      entity -> {
@@ -81,10 +81,10 @@ index 55b5a843cc7285a8be91d19c92626f77cba16297..cb72beb6397161287cdacd9e40417d70
                              if (!tickRateManager.isEntityFrozen(entity)) {
                                  profiler.push("checkDespawn");
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index bea975af0b8be42883bac92d0366cf93ebadc0fc..89f3ecf999a430c1ad8c926d23925c7b76c67735 100644
+index 8c1ab6bb8b03ecba4ee26544e583fd391e0c5731..e604f748aad3cd425fca3ffd2fb0d888980c1952 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -393,6 +393,8 @@ public abstract class Entity
+@@ -388,6 +388,8 @@ public abstract class Entity
      public long activatedTick = Integer.MIN_VALUE;
      public boolean isTemporarilyActive;
      public long activatedImmunityTick = Integer.MIN_VALUE;
@@ -106,10 +106,10 @@ index 9cd12e7781349a2d0b1dd2c41651409af1684db5..b90e791cac30b316f48edffaa29dbb2f
      private @Nullable Component description;
      private final Optional<ResourceKey<LootTable>> lootTable;
 diff --git a/net/minecraft/world/entity/Mob.java b/net/minecraft/world/entity/Mob.java
-index 92ce15b22517bda5033e6377c76abaa6a9d68d03..85e03ac3f41e547b485d260a5c732a0728c5f5f5 100644
+index 01a65063090515088670446c8c2efc6afad0ec84..e55c39b841d2e8ef02e79909fe2fc10f85c91795 100644
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -225,10 +225,10 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -227,10 +227,10 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
          super.inactiveTick();
          if (!this.aware) return; // Paper - Do not tick AI for inactive unaware mobs
          final boolean isThrottled = this.level().paperConfig().entities.behavior.inactiveMobGoalSelectorThrottleRate.enabled() && inactiveTickDisableCounter++ % this.level().paperConfig().entities.behavior.inactiveMobGoalSelectorThrottleRate.intValue() != 0; // Paper - Throttle inactive goal selector ticking
@@ -122,7 +122,7 @@ index 92ce15b22517bda5033e6377c76abaa6a9d68d03..85e03ac3f41e547b485d260a5c732a07
              this.targetSelector.tick();
          }
      }
-@@ -833,16 +833,20 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -851,16 +851,20 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
          int idBasedTickCount = this.tickCount + this.getId();
          if (idBasedTickCount % 2 != 0 && this.tickCount > 1) {
              profiler.push("targetSelector");
@@ -143,7 +143,7 @@ index 92ce15b22517bda5033e6377c76abaa6a9d68d03..85e03ac3f41e547b485d260a5c732a07
              this.goalSelector.tick();
              profiler.pop();
          }
-@@ -864,6 +868,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
+@@ -885,6 +889,7 @@ public abstract class Mob extends LivingEntity implements Targeting, EquipmentUs
          profiler.pop();
      }
  
@@ -189,7 +189,7 @@ index 0439543fbb25ddb974550fe9dbdaa479e330937d..e65c9c27cc7432d5c2b1bc957fd2d41d
          for (final WrappedGoal task : this.availableGoals) {
              if (task.isRunning()) {
 diff --git a/net/minecraft/world/entity/animal/allay/Allay.java b/net/minecraft/world/entity/animal/allay/Allay.java
-index a051b6c69b76b4a5251a951bbc2028c6363d4881..1e201ed498fed1bcea1139340e3ee460af79e29b 100644
+index 5c9cf23f8a689d17fb4a00ebcce9c6873f7856fe..3bf59b130df60795daf06320c194e6e2f2eee904 100644
 --- a/net/minecraft/world/entity/animal/allay/Allay.java
 +++ b/net/minecraft/world/entity/animal/allay/Allay.java
 @@ -210,6 +210,7 @@ public class Allay extends PathfinderMob implements InventoryCarrier, VibrationS
@@ -201,10 +201,10 @@ index a051b6c69b76b4a5251a951bbc2028c6363d4881..1e201ed498fed1bcea1139340e3ee460
          profiler.pop();
          profiler.push("allayActivityUpdate");
 diff --git a/net/minecraft/world/entity/animal/armadillo/Armadillo.java b/net/minecraft/world/entity/animal/armadillo/Armadillo.java
-index 41fd33b6d70eacd987862915b10e9b559867f44d..53881d5fd078e59a5c7a89cecd98f4983c3d89fe 100644
+index d54b225b5650e5482015121bc958907be05ac0dd..27b1d3055b37ce2f8dfac7446db79d72ee8aad61 100644
 --- a/net/minecraft/world/entity/animal/armadillo/Armadillo.java
 +++ b/net/minecraft/world/entity/animal/armadillo/Armadillo.java
-@@ -142,6 +142,7 @@ public class Armadillo extends Animal {
+@@ -140,6 +140,7 @@ public class Armadillo extends Animal {
      protected void customServerAiStep(final ServerLevel level) {
          ProfilerFiller profiler = Profiler.get();
          profiler.push("armadilloBrain");
@@ -213,10 +213,10 @@ index 41fd33b6d70eacd987862915b10e9b559867f44d..53881d5fd078e59a5c7a89cecd98f498
          profiler.pop();
          profiler.push("armadilloActivityUpdate");
 diff --git a/net/minecraft/world/entity/animal/axolotl/Axolotl.java b/net/minecraft/world/entity/animal/axolotl/Axolotl.java
-index fa774ac8f3eea281c9b684c76dd12d4e66d3ee24..9d23c6053426fa898f0cce1c28625cf6996091b1 100644
+index c003c713dda5d80b1d323e3e73dab40358d106b4..f53ed4a9507ab928371c6eb4bdc1262bc2f32973 100644
 --- a/net/minecraft/world/entity/animal/axolotl/Axolotl.java
 +++ b/net/minecraft/world/entity/animal/axolotl/Axolotl.java
-@@ -370,6 +370,7 @@ public class Axolotl extends Animal implements Bucketable {
+@@ -367,6 +367,7 @@ public class Axolotl extends Animal implements Bucketable {
      protected void customServerAiStep(final ServerLevel level) {
          ProfilerFiller profiler = Profiler.get();
          profiler.push("axolotlBrain");
@@ -225,10 +225,10 @@ index fa774ac8f3eea281c9b684c76dd12d4e66d3ee24..9d23c6053426fa898f0cce1c28625cf6
          profiler.pop();
          profiler.push("axolotlActivityUpdate");
 diff --git a/net/minecraft/world/entity/animal/camel/Camel.java b/net/minecraft/world/entity/animal/camel/Camel.java
-index 5ed0ad722a3dfb84d5aabd9888bce24e8e1847c3..724ce4d6558eba3ece76b41e4023a93ace4d39bb 100644
+index 7f5d378fa5688e5ad5effbd5eb60c85c09888839..e65d06d6b189928e804c7716c300b799a99cdb67 100644
 --- a/net/minecraft/world/entity/animal/camel/Camel.java
 +++ b/net/minecraft/world/entity/animal/camel/Camel.java
-@@ -172,8 +172,10 @@ public class Camel extends AbstractHorse {
+@@ -169,8 +169,10 @@ public class Camel extends AbstractHorse {
      protected void customServerAiStep(final ServerLevel level) {
          ProfilerFiller profiler = Profiler.get();
          profiler.push("camelBrain");
@@ -240,7 +240,7 @@ index 5ed0ad722a3dfb84d5aabd9888bce24e8e1847c3..724ce4d6558eba3ece76b41e4023a93a
          profiler.push("camelActivityUpdate");
          CamelAi.updateActivity(this);
 diff --git a/net/minecraft/world/entity/animal/frog/Frog.java b/net/minecraft/world/entity/animal/frog/Frog.java
-index d7d8216524e8e4c66c9e5a8dd4e682f46f335ca1..af4a3589c1763c7a0d28b89ed791f558ec3ff1d1 100644
+index 1e34ba67903449bfd3eec7fe443786a75744c376..e57a9ce97280fb8f0aae3c43ea3636c183bd2bd3 100644
 --- a/net/minecraft/world/entity/animal/frog/Frog.java
 +++ b/net/minecraft/world/entity/animal/frog/Frog.java
 @@ -177,6 +177,7 @@ public class Frog extends Animal {
@@ -264,7 +264,7 @@ index 296cae1d5f5a3a054949ee03e2a2552bfeae4682..7acd46bf289abc4839e2acae505e7a9a
          profiler.pop();
          profiler.push("tadpoleActivityUpdate");
 diff --git a/net/minecraft/world/entity/animal/goat/Goat.java b/net/minecraft/world/entity/animal/goat/Goat.java
-index 588be92d27cf1caa53515e4dae1406403a808571..f21fa77dc72014ec0c8b2376acfdaf8087f8a484 100644
+index 06611b6d43970f49194c1531123d936e914c77da..f563b862286fec57014c1272eccd8385bb86900e 100644
 --- a/net/minecraft/world/entity/animal/goat/Goat.java
 +++ b/net/minecraft/world/entity/animal/goat/Goat.java
 @@ -176,6 +176,7 @@ public class Goat extends Animal {
@@ -276,10 +276,10 @@ index 588be92d27cf1caa53515e4dae1406403a808571..f21fa77dc72014ec0c8b2376acfdaf80
          profiler.pop();
          profiler.push("goatActivityUpdate");
 diff --git a/net/minecraft/world/entity/animal/golem/CopperGolem.java b/net/minecraft/world/entity/animal/golem/CopperGolem.java
-index 7b8411ca42d03783d4a681b2c20fc7d1d7e20915..c94031319bcceb3ef12eba4bf3c7bcd1fd889fed 100644
+index 7ddbdb3f6157b68008d746702f284387965bdcaf..ec1acf2814fcdeb42777387244cb2444eb72506b 100644
 --- a/net/minecraft/world/entity/animal/golem/CopperGolem.java
 +++ b/net/minecraft/world/entity/animal/golem/CopperGolem.java
-@@ -182,6 +182,7 @@ public class CopperGolem extends AbstractGolem implements ContainerUser, Shearab
+@@ -199,6 +199,7 @@ public class CopperGolem extends AbstractGolem implements ContainerUser, Shearab
      protected void customServerAiStep(final ServerLevel level) {
          ProfilerFiller profiler = Profiler.get();
          profiler.push("copperGolemBrain");
@@ -288,7 +288,7 @@ index 7b8411ca42d03783d4a681b2c20fc7d1d7e20915..c94031319bcceb3ef12eba4bf3c7bcd1
          profiler.pop();
          profiler.push("copperGolemActivityUpdate");
 diff --git a/net/minecraft/world/entity/animal/happyghast/HappyGhast.java b/net/minecraft/world/entity/animal/happyghast/HappyGhast.java
-index 266a6749834513b61bea42e729b861ac5a367b81..45d5343806208baa444997a43b6bdf64705121e8 100644
+index bde096802a23ad69fc5e22cf8ed4ede5afec4003..6653c6a43517fe4f2aafccaa290ddd196faf4daf 100644
 --- a/net/minecraft/world/entity/animal/happyghast/HappyGhast.java
 +++ b/net/minecraft/world/entity/animal/happyghast/HappyGhast.java
 @@ -406,6 +406,7 @@ public class HappyGhast extends Animal {
@@ -312,7 +312,7 @@ index d6ba5f201314148a382ce71e2c570f336c5d7d40..6513e7815808780f5501170d3ecb6bff
          profiler.pop();
          profiler.push("nautilusActivityUpdate");
 diff --git a/net/minecraft/world/entity/animal/nautilus/ZombieNautilus.java b/net/minecraft/world/entity/animal/nautilus/ZombieNautilus.java
-index c9aa882ab43ced1d3d9b84e19feae39d6ed28b78..c96ecea53c056d3ee493fd690e52ca6845513ad3 100644
+index 60ab0dbbbd33aaafdae76bb8b4943f6a09d2d9a3..dfcfe9675833887f5c8f2194405128d17c13136a 100644
 --- a/net/minecraft/world/entity/animal/nautilus/ZombieNautilus.java
 +++ b/net/minecraft/world/entity/animal/nautilus/ZombieNautilus.java
 @@ -76,6 +76,7 @@ public class ZombieNautilus extends AbstractNautilus {
@@ -324,10 +324,10 @@ index c9aa882ab43ced1d3d9b84e19feae39d6ed28b78..c96ecea53c056d3ee493fd690e52ca68
          profiler.pop();
          profiler.push("zombieNautilusActivityUpdate");
 diff --git a/net/minecraft/world/entity/animal/sniffer/Sniffer.java b/net/minecraft/world/entity/animal/sniffer/Sniffer.java
-index 0d84b8885bbd0fb65c3202c68fccea93e3f64e6f..d9e75242b4734099d58edacd97b02c2dd824e0ca 100644
+index 4212983294dc3851edafbcd0d13edf7f1b77438f..66dba3012841920d680c0a4d68438a21837e1c4d 100644
 --- a/net/minecraft/world/entity/animal/sniffer/Sniffer.java
 +++ b/net/minecraft/world/entity/animal/sniffer/Sniffer.java
-@@ -465,6 +465,7 @@ public class Sniffer extends Animal {
+@@ -467,6 +467,7 @@ public class Sniffer extends Animal {
      protected void customServerAiStep(final ServerLevel level) {
          ProfilerFiller profiler = Profiler.get();
          profiler.push("snifferBrain");
@@ -348,7 +348,7 @@ index 1ac54b86353d99619231a850278405c66482a6c1..de3f49df826f397cbf3868427542b1e9
          profiler.pop();
          this.updateActivity();
 diff --git a/net/minecraft/world/entity/monster/breeze/Breeze.java b/net/minecraft/world/entity/monster/breeze/Breeze.java
-index 362d6462ee3984c6be219d242e10f78ecc3009a7..7e85d42f542e496e0198018873c827da75ac1d78 100644
+index e83f00b44c411954737b953a5179468973bd8f5c..3bf37c924504be8d5b3b8086a32e2224d1a9bad7 100644
 --- a/net/minecraft/world/entity/monster/breeze/Breeze.java
 +++ b/net/minecraft/world/entity/monster/breeze/Breeze.java
 @@ -234,6 +234,7 @@ public class Breeze extends Monster {
@@ -360,7 +360,7 @@ index 362d6462ee3984c6be219d242e10f78ecc3009a7..7e85d42f542e496e0198018873c827da
          profiler.popPush("breezeActivityUpdate");
          BreezeAi.updateActivity(this);
 diff --git a/net/minecraft/world/entity/monster/creaking/Creaking.java b/net/minecraft/world/entity/monster/creaking/Creaking.java
-index ed5a38579d5d31967a58a5c965378169a9e0b70d..df54a27205fc9364ec746620875d93386c57be1f 100644
+index a330c34ec41f1505dcc7374a928e76bb7ce9aabd..e7401b627931ce516695e7df46a8063e9dde6b0d 100644
 --- a/net/minecraft/world/entity/monster/creaking/Creaking.java
 +++ b/net/minecraft/world/entity/monster/creaking/Creaking.java
 @@ -208,6 +208,7 @@ public class Creaking extends Monster {
@@ -408,10 +408,10 @@ index 8bba57ee432ab41b47b6dd89a21bf17c4b462d1f..e25b99644ab4e29c6205c513b1bf3bd4
          profiler.pop();
          PiglinBruteAi.updateActivity(this);
 diff --git a/net/minecraft/world/entity/monster/warden/Warden.java b/net/minecraft/world/entity/monster/warden/Warden.java
-index 28fab6b47bccccfb02ca171142e71d0ce4130e79..a70e5254014a4fc24909c84a3a9daed722788152 100644
+index 397f034917207033e7e377bfda2a9b68cb9f40dd..40ea8cddb4a6acec1bd6ff4c447706f0a0901ee3 100644
 --- a/net/minecraft/world/entity/monster/warden/Warden.java
 +++ b/net/minecraft/world/entity/monster/warden/Warden.java
-@@ -289,6 +289,7 @@ public class Warden extends Monster implements VibrationSystem {
+@@ -290,6 +290,7 @@ public class Warden extends Monster implements VibrationSystem {
      protected void customServerAiStep(final ServerLevel level) {
          ProfilerFiller profiler = Profiler.get();
          profiler.push("wardenBrain");
@@ -420,10 +420,10 @@ index 28fab6b47bccccfb02ca171142e71d0ce4130e79..a70e5254014a4fc24909c84a3a9daed7
          profiler.pop();
          super.customServerAiStep(level);
 diff --git a/net/minecraft/world/entity/npc/villager/Villager.java b/net/minecraft/world/entity/npc/villager/Villager.java
-index e6f3961f1573dffef51b8ee724a52800c8a6004b..39c5fa37d2fcc07d823bcc57bc46ffbfb66d6265 100644
+index dece38c0cf6bce3bdcb19b7172226328fae995a7..0f9cb762ae7761b0009e46012ab6ff3a00284fdf 100644
 --- a/net/minecraft/world/entity/npc/villager/Villager.java
 +++ b/net/minecraft/world/entity/npc/villager/Villager.java
-@@ -252,11 +252,12 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
+@@ -251,11 +251,12 @@ public class Villager extends AbstractVillager implements VillagerDataHolder, Re
          // Paper start - EAR 2
          this.customServerAiStep(level, false);
      }

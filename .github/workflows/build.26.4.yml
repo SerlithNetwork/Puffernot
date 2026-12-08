@@ -1,4 +1,4 @@
-name: Build 26.3
+name: Build 26.4
 on:
   workflow_dispatch:
   push:
@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write
     env:
-      MC_VERSION: "26.3"
+      MC_VERSION: "26.4"
       SANDRONE_API_URL: https://yoimiya.serlith.net
       BUILD_NUMBER: ${{ github.run_number }}
     steps:

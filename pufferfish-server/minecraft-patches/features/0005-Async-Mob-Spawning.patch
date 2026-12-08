@@ -21,10 +21,10 @@ public net.minecraft.server.level.ServerLevel entityTickList
 public net.minecraft.world.level.entity.EntityTickList entities
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index e5931b40f01980627e99156e962a3ab77c065337..1beb327222bfde8c66fae874071794c982046b9a 100644
+index f14f56f0af999c095df17fe0e2ce69f0836ff970..2fe7ff9f23d8dae00171b06a32acbdb81acae235 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -332,6 +332,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -334,6 +334,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
      public boolean isIteratingOverLevels = false; // Paper - Throw exception on world create while being ticked
      private final Set<String> pluginsBlockingSleep = new java.util.HashSet<>(); // Paper - API to allow/disallow tick sleeping
      public static final long SERVER_INIT = System.nanoTime(); // Paper - Lag compensation
@@ -33,10 +33,10 @@ index e5931b40f01980627e99156e962a3ab77c065337..1beb327222bfde8c66fae874071794c9
      public final ca.spottedleaf.common.time.TickData tickTimes1s  = new ca.spottedleaf.common.time.TickData(java.util.concurrent.TimeUnit.SECONDS.toNanos(1L));
      public final ca.spottedleaf.common.time.TickData tickTimes5s  = new ca.spottedleaf.common.time.TickData(java.util.concurrent.TimeUnit.SECONDS.toNanos(5L));
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 696889d73354f6eae0262c53d4c94c70fbac2967..971f4e5ae6ec526e58487de3294c6a42f5d310aa 100644
+index 019c57907b35d9e4b2f6266ee0c7a8f7bffd1b0f..46168f44a08fd7251444fc39f830d64aa7b5c27f 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -368,6 +368,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -369,6 +369,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
              LOGGER.info("JMX monitoring enabled");
          }
  
@@ -45,10 +45,10 @@ index 696889d73354f6eae0262c53d4c94c70fbac2967..971f4e5ae6ec526e58487de3294c6a42
          this.notificationManager().serverStarted();
          return true;
 diff --git a/net/minecraft/server/level/ServerChunkCache.java b/net/minecraft/server/level/ServerChunkCache.java
-index ef53d4d17222a882dd3d33575096c864a0a00a06..25df7d80ed972839855d5cb572f5422a6b73db75 100644
+index 1c9cf98a70f52489d917745a910b13ea807dc363..03a660e9da2beceae8a56613c8d385fc6419d25f 100644
 --- a/net/minecraft/server/level/ServerChunkCache.java
 +++ b/net/minecraft/server/level/ServerChunkCache.java
-@@ -186,6 +186,8 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -187,6 +187,8 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
      }
      // Paper end - chunk tick iteration optimisations
  
@@ -57,10 +57,10 @@ index ef53d4d17222a882dd3d33575096c864a0a00a06..25df7d80ed972839855d5cb572f5422a
      public ServerChunkCache(
          final ServerLevel level,
          final LevelStorageSource.LevelStorageAccess levelStorage,
-@@ -528,6 +530,41 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
-             this.broadcastChangedChunks(profiler);
-             profiler.pop();
-         }
+@@ -527,6 +529,41 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+ 
+         this.broadcastChangedChunks(profiler);
+         profiler.pop();
 +        // Pufferfish start - Optimize mob spawning
 +        if (gg.pufferfish.pufferfish.PufferfishConfig.getInstance().asyncMobSpawning) {
 +            for (ServerPlayer player : this.level.players()) {
@@ -99,7 +99,7 @@ index ef53d4d17222a882dd3d33575096c864a0a00a06..25df7d80ed972839855d5cb572f5422a
      }
  
      private void broadcastChangedChunks(final ProfilerFiller profiler) {
-@@ -550,6 +587,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -549,6 +586,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
          // Paper start - Optional per player mob spawns
          NaturalSpawner.SpawnState spawnCookie;
          if ((this.spawnFriendlies || this.spawnEnemies) && this.level.paperConfig().entities.spawning.perPlayerMobSpawns) { // don't count mobs when animals and monsters are disabled
@@ -107,7 +107,7 @@ index ef53d4d17222a882dd3d33575096c864a0a00a06..25df7d80ed972839855d5cb572f5422a
              // re-set mob counts
              for (ServerPlayer player : this.level.players()) {
                  // Paper start - per player mob spawning backoff
-@@ -564,12 +602,16 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -563,12 +601,16 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
                  }
                  // Paper end - per player mob spawning backoff
              }
@@ -127,7 +127,7 @@ index ef53d4d17222a882dd3d33575096c864a0a00a06..25df7d80ed972839855d5cb572f5422a
          boolean doMobSpawning = this.level.getGameRules().get(GameRules.SPAWN_MOBS) && !this.level.players().isEmpty(); // CraftBukkit
          int tickSpeed = this.level.getGameRules().get(GameRules.RANDOM_TICK_SPEED);
          List<MobCategory> spawningCategories;
-@@ -583,7 +625,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -582,7 +624,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
              }
              // Paper end - PlayerNaturallySpawnCreaturesEvent
              boolean spawnPersistent = this.level.ticksPerSpawnCategory.getLong(org.bukkit.entity.SpawnCategory.ANIMAL) != 0L && this.level.getGameTime() % this.level.ticksPerSpawnCategory.getLong(org.bukkit.entity.SpawnCategory.ANIMAL) == 0L; // CraftBukkit
@@ -136,7 +136,7 @@ index ef53d4d17222a882dd3d33575096c864a0a00a06..25df7d80ed972839855d5cb572f5422a
          } else {
              spawningCategories = List.of();
          }
-@@ -601,7 +643,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -600,7 +642,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
              profiler.popPush("tickSpawningChunks");
  
              for (LevelChunk chunk : spawningChunks) {
@@ -145,7 +145,7 @@ index ef53d4d17222a882dd3d33575096c864a0a00a06..25df7d80ed972839855d5cb572f5422a
              }
          } finally {
              spawningChunks.clear();
-@@ -625,7 +667,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
+@@ -624,7 +666,7 @@ public class ServerChunkCache extends ChunkSource implements ca.spottedleaf.moon
          }
  
          if (!spawningCategories.isEmpty()) {
@@ -155,7 +155,7 @@ index ef53d4d17222a882dd3d33575096c864a0a00a06..25df7d80ed972839855d5cb572f5422a
              }
          }
 diff --git a/net/minecraft/world/level/NaturalSpawner.java b/net/minecraft/world/level/NaturalSpawner.java
-index 06c63a3429d010546c8b9de610cbae7bf6bb6935..d85bb1b4c1b35cf76cb6336c2e478310cd85393f 100644
+index 33633872caf02e0f69451c3f9a7e87bbab6f74ec..ca1f19bfb0bc9ed74f3708f0ea4301d28a4b73ee 100644
 --- a/net/minecraft/world/level/NaturalSpawner.java
 +++ b/net/minecraft/world/level/NaturalSpawner.java
 @@ -81,6 +81,18 @@ public final class NaturalSpawner {

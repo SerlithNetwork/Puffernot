@@ -20,10 +20,10 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 diff --git a/net/minecraft/world/entity/projectile/Projectile.java b/net/minecraft/world/entity/projectile/Projectile.java
-index 089dd82e6806f4f1fbff554058dc44f15593e37f..1703a617699eaaad99d081355b1314faef9333da 100644
+index c78bf7fecfb76463d636f662be4c72db1435c399..9782e1d95dc1478686d4a3ec2c7e933970fbd085 100644
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
-@@ -61,6 +61,36 @@ public abstract class Projectile extends Entity implements TraceableEntity {
+@@ -62,6 +62,36 @@ public abstract class Projectile extends Entity implements TraceableEntity {
          super(type, level);
      }
  

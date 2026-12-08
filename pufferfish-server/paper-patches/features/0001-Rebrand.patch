@@ -57,7 +57,7 @@ index ba32d58c33c65b1384baa7616da64f7a4a1f0d1d..7b7da540541d9e54b5f603525e5aaaa7
          if (data == null) {
              return null;
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 4dec88d3445b4de22d686a1c8f3ad19c038ee640..7aef35f6ff608696966abc2364263a70bc899cf5 100644
+index 7bd3c2dd6034616d1d794b2da642546d12ce7d91..bbef1e7de664594b2900f3ee836b5f458025fc8b 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 @@ -27,7 +27,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
@@ -70,10 +70,10 @@ index 4dec88d3445b4de22d686a1c8f3ad19c038ee640..7aef35f6ff608696966abc2364263a70
                  .completer(new ConsoleCommandCompleter(this.server))
                  .option(LineReader.Option.COMPLETE_IN_WORD, true);
 diff --git a/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java b/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
-index 1f0ad3f6855adbc65a2f975e83846d0a3fd271c6..2bae1f6037cb27b7e8f48189b6a144a34f43d776 100644
+index 62db62b354a1134ae74940be67f6074e5d375b8c..6de10e2c55e09820cfa4e5326bf9cdb407325d30 100644
 --- a/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
 +++ b/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
-@@ -203,7 +203,7 @@ public class PaperServerInternalAPIBridge implements InternalAPIBridge {
+@@ -205,7 +205,7 @@ public class PaperServerInternalAPIBridge implements InternalAPIBridge {
  
      @Override
      public VersionFetcher getVersionFetcher() {
@@ -116,7 +116,7 @@ index 74ffdc823e66fc5ec027c4b7c462382bcbfe2be2..9c9c3658a458e76d93785ae63744850d
  
      @Override
 diff --git a/src/main/java/io/papermc/paper/command/PaperVersionCommand.java b/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
-index 5f17c295e2158b93ed6f77012c0ac5507ac88284..bda81e02e144205c0eb3f068918b5592b07746a4 100644
+index d95dbf32879c71dfd6dafd04c8589bdf3a1f146b..ba4b7f2a1c8dde0ac64b60f2952e3f20493d8013 100644
 --- a/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
 +++ b/src/main/java/io/papermc/paper/command/PaperVersionCommand.java
 @@ -43,7 +43,7 @@ public class PaperVersionCommand {
@@ -151,7 +151,7 @@ index 7ffb7a210bf840009158d5e4364dad78221ded6c..fb05cbd9fba24f1d8ea2bbcc5ef20b2b
                  // (async tasks must live with race-conditions if they attempt to cancel between these few lines of code)
              }
 diff --git a/src/main/java/org/spigotmc/WatchdogThread.java b/src/main/java/org/spigotmc/WatchdogThread.java
-index ab6c553f0f5c228e65c95538fc2deef07d9cd077..244476685b2656649fddb0ff735d9022e0e3fbae 100644
+index d74f51a232286033308ae3ced932232f07e730f2..2c3900460fe0abf90e0bf2e9595ec952efadb501 100644
 --- a/src/main/java/org/spigotmc/WatchdogThread.java
 +++ b/src/main/java/org/spigotmc/WatchdogThread.java
 @@ -25,7 +25,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
@@ -172,7 +172,7 @@ index ab6c553f0f5c228e65c95538fc2deef07d9cd077..244476685b2656649fddb0ff735d9022
                      logger.log(Level.SEVERE, "If you see a plugin in the Server thread dump below, then please report it to that author");
                      logger.log(Level.SEVERE, "\t *Especially* if it looks like HTTP or MySQL operations are occurring");
                      logger.log(Level.SEVERE, "If you see a world save or edit, then it means you did far more than your server can handle at once");
-                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing timeout-time in spigot.yml but note that this will replace the crash with LARGE lag spikes");
+                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing watchdog.timeout-seconds in paper-global.yml but note that this will replace the crash with LARGE lag spikes");
 -                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Paper bug, please report this to https://github.com/PaperMC/Paper/issues");
 +                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Pufferfish bug, please report this to https://github.com/SerlithNetwork/Puffernot/issues"); // Pufferfish - Rebrand
                      logger.log(Level.SEVERE, "Be sure to include ALL relevant console errors and Minecraft crash reports");
