@@ -1,0 +1,12 @@
+--- a/.checkstyle/ignored_directories.txt
++++ b/.checkstyle/ignored_directories.txt
+@@ -221,3 +_,9 @@
+ paper-server/src/test/java/org/bukkit/support/provider/
+ paper-server/src/test/java/org/bukkit/support/suite/
+ paper-server/src/test/java/org/bukkit/support/test/
++pufferfish-server/src/main/java/gg/pufferfish/pufferfish/
++pufferfish-server/src/main/java/gg/pufferfish/pufferfish/compat/
++pufferfish-server/src/main/java/gg/pufferfish/pufferfish/flare/
++pufferfish-server/src/main/java/gg/pufferfish/pufferfish/flare/collectors/
++pufferfish-server/src/main/java/gg/pufferfish/pufferfish/sentry/
++pufferfish-server/src/main/java/gg/pufferfish/pufferfish/util/

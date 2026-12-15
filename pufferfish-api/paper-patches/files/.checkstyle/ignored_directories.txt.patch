@@ -1,0 +1,9 @@
+--- a/.checkstyle/ignored_directories.txt
++++ b/.checkstyle/ignored_directories.txt
+@@ -111,3 +_,6 @@
+ paper-api/src/test/java/org/bukkit/conversations/
+ paper-api/src/test/java/org/bukkit/metadata/
+ paper-api/src/test/java/org/bukkit/util/
++pufferfish-api/src/main/java/gg/pufferfish/pufferfish/
++pufferfish-api/src/main/java/gg/pufferfish/pufferfish/sentry/
++pufferfish-api/src/main/java/gg/pufferfish/pufferfish/simd/

@@ -5,13 +5,16 @@ Subject: [PATCH] Rebrand
 
 
 diff --git a/src/main/java/io/papermc/paper/ServerBuildInfo.java b/src/main/java/io/papermc/paper/ServerBuildInfo.java
-index 614b3d9f11b544379ec8facb8860d951d5a0ba3a..26a637da780c8441be8274caecbf605a29587965 100644
+index 614b3d9f11b544379ec8facb8860d951d5a0ba3a..3a3ad747005ee0bc47b51091a18f99127612aa6f 100644
 --- a/src/main/java/io/papermc/paper/ServerBuildInfo.java
 +++ b/src/main/java/io/papermc/paper/ServerBuildInfo.java
-@@ -17,6 +17,7 @@ public interface ServerBuildInfo {
+@@ -17,6 +17,10 @@ public interface ServerBuildInfo {
       * The brand id for Paper.
       */
      Key BRAND_PAPER_ID = Key.key("papermc", "paper");
++    /**
++     * The brand id for Pufferfish.
++     */
 +    Key BRAND_PUFFERFISH_ID = Key.key("pufferfish", "pufferfish"); // Pufferfish - Rebrand
  
      /**

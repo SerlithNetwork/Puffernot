@@ -1,17 +1,15 @@
 --- a/paper-server/build.gradle.kts
 +++ b/paper-server/build.gradle.kts
-@@ -8,8 +_,8 @@
-     `maven-publish`
+@@ -9,7 +_,7 @@
      idea
      id("io.papermc.paperweight.core")
--    id("io.papermc.paperweight.paper-checkstyle")
+     id("io.papermc.paperweight.paper-checkstyle")
 -    id("io.papermc.fill.gradle") version "1.0.14"
-+    // id("io.papermc.paperweight.paper-checkstyle") // Pufferfish - No checkstyle
 +    id("me.biquaternions.sandrone.gradle") version "0.0.2" // Pufferfish - Sandrone
  }
  
  val paperMavenPublicUrl = "https://repo.papermc.io/repository/maven-public/"
-@@ -23,14 +_,28 @@
+@@ -23,13 +_,30 @@
      minecraftVersion = providers.gradleProperty("mcVersion")
      gitFilePatches = false
  
@@ -32,14 +30,17 @@
      //}
  }
  
-+/* Pufferfish - No checkstyle
  paperCheckstyle {
-     directoriesToSkipFile = layout.projectDirectory.file(".checkstyle/ignored_directories.txt")
+-    directoriesToSkipFile = layout.projectDirectory.file(".checkstyle/ignored_directories.txt")
++    // Pufferfish start
++    directoriesToSkipFile = layout.projectDirectory.file("../paper-server/.checkstyle/ignored_directories.txt")
++}
++tasks.named<io.papermc.paperweight.checkstyle.tasks.MergeCheckstyleConfigs>("mergeCheckstyleConfigs") {
++    overrideConfigFile.set(layout.projectDirectory.file("../paper-server/.checkstyle/checkstyle.xml"))
++    // Pufferfish end
  }
-+*/
  
  tasks.generateDevelopmentBundle {
-     libraryRepositories.addAll(
 @@ -91,6 +_,18 @@
      }
  }

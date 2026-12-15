@@ -58,5 +58,8 @@ manifest.mf
 /paper-server
 /pufferfish-api/build.gradle.kts
 /paper-api
+/pufferfish-checkstyle/build.gradle.kts
+/paper-checkstyle
+/.checkstyle
 *.jar
 test-plugin.settings.gradle.kts

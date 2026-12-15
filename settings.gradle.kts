@@ -30,7 +30,7 @@ if (!file(".git").exists()) {
 }
 
 rootProject.name = "pufferfish"
-for (name in listOf("pufferfish-api", "pufferfish-server")) {
+for (name in listOf("pufferfish-api", "pufferfish-server", "pufferfish-checkstyle")) {
     val projName = name.lowercase(Locale.ENGLISH)
     include(projName)
     findProject(":$projName")!!.projectDir = file(name)
