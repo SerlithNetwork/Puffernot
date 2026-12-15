@@ -21,7 +21,7 @@ public net.minecraft.server.level.ServerLevel entityTickList
 public net.minecraft.world.level.entity.EntityTickList entities
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index f14f56f0af999c095df17fe0e2ce69f0836ff970..2fe7ff9f23d8dae00171b06a32acbdb81acae235 100644
+index 532ab235ed347b623dd264cf45de2a667e3f920b..1c23c3731c29424a03b6a48d0e9dd2cf781ca659 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -334,6 +334,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -33,10 +33,10 @@ index f14f56f0af999c095df17fe0e2ce69f0836ff970..2fe7ff9f23d8dae00171b06a32acbdb8
      public final ca.spottedleaf.common.time.TickData tickTimes1s  = new ca.spottedleaf.common.time.TickData(java.util.concurrent.TimeUnit.SECONDS.toNanos(1L));
      public final ca.spottedleaf.common.time.TickData tickTimes5s  = new ca.spottedleaf.common.time.TickData(java.util.concurrent.TimeUnit.SECONDS.toNanos(5L));
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 019c57907b35d9e4b2f6266ee0c7a8f7bffd1b0f..46168f44a08fd7251444fc39f830d64aa7b5c27f 100644
+index 832cb4e5706c42c9bc1ec2599e5beb71bf59cb53..d95f41e9a68e77b6a151d27d384f34c6b45ba722 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -369,6 +369,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -372,6 +372,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
              LOGGER.info("JMX monitoring enabled");
          }
  

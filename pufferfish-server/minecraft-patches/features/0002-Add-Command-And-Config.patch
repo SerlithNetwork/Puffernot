@@ -18,10 +18,10 @@ index 6f1adda197ac593841bc565d1ca3db30ac1b6b69..03275bcda80e9941202d95f1ef7c260e
          this.advancements = new ServerAdvancementManager(fullRegistries);
          this.functionLibrary = new ServerFunctionLibrary(functionCompilationPermissions, fullRegistries, enabledFeatures, this.commands.parseBox());
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index cf8c0249b89147d49f887b0659ec2229b66fe1c4..019c57907b35d9e4b2f6266ee0c7a8f7bffd1b0f 100644
+index c5718a87ea53be98b2cae5e2d77d96067f277311..832cb4e5706c42c9bc1ec2599e5beb71bf59cb53 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -253,6 +253,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -256,6 +256,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
          this.server.spark.registerCommandBeforePlugins(this.server); // Paper - spark
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now

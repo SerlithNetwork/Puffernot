@@ -20,7 +20,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 diff --git a/src/main/java/io/papermc/paper/threadedregions/scheduler/FoliaAsyncScheduler.java b/src/main/java/io/papermc/paper/threadedregions/scheduler/FoliaAsyncScheduler.java
-index a1c153650b9146a245bf61ed3e89d407065da077..3af8f4dc7b2085c054f40ef43ae445df7805e76c 100644
+index 34add668cbc1d3a43d973b65f33988c58142fff0..fe239965769b7397f568ddf305431fc78468735a 100644
 --- a/src/main/java/io/papermc/paper/threadedregions/scheduler/FoliaAsyncScheduler.java
 +++ b/src/main/java/io/papermc/paper/threadedregions/scheduler/FoliaAsyncScheduler.java
 @@ -42,6 +42,7 @@ public final class FoliaAsyncScheduler implements AsyncScheduler {
@@ -56,10 +56,10 @@ index 982455a5eecdb6d80762cc17c2461b467ba5072e..8aa4e2286704e43503abbdae0d88ccfd
      private final CraftScheduler asyncScheduler;
      private final boolean isAsyncScheduler;
 diff --git a/src/main/java/org/bukkit/craftbukkit/util/ServerShutdownThread.java b/src/main/java/org/bukkit/craftbukkit/util/ServerShutdownThread.java
-index 147aca282eab7c3843bb98f2f25ce90e7dc60873..4b92eec2242db18a9f7ec6a29eaa53eac572c809 100644
+index b7e60551d41f5cbef27dbe0864601aba0e42e64e..f1b7929b9574f693d6b572dbde34f9cbcaf66f6e 100644
 --- a/src/main/java/org/bukkit/craftbukkit/util/ServerShutdownThread.java
 +++ b/src/main/java/org/bukkit/craftbukkit/util/ServerShutdownThread.java
-@@ -14,6 +14,7 @@ public class ServerShutdownThread extends TickThread {
+@@ -15,6 +15,7 @@ public class ServerShutdownThread extends TickThread {
  
      @Override
      public void run() {
