@@ -133,7 +133,7 @@
  idea {
      module {
          generatedSourceDirs.add(generatedDir.toFile())
-@@ -308,8 +_,8 @@
+@@ -309,8 +_,8 @@
      mainClass.set(null as String?)
  }
  

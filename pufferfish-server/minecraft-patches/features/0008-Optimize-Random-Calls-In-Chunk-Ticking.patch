@@ -34,7 +34,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 75ff91b130326780c77390ddb928f1a68fa1a810..6430dbf022380c2a4a70f9ac77d158c79d5f1e5e 100644
+index 6dc04f7d25eb04425310555918f95a90574a801a..9ad0c8832cb42050e8de7928eba8ae64269e2178 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -1052,7 +1052,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -47,10 +47,10 @@ index 75ff91b130326780c77390ddb928f1a68fa1a810..6430dbf022380c2a4a70f9ac77d158c7
              if (this.isRainingAt(pos)) {
                  DifficultyInstance difficulty = this.getCurrentDifficultyAt(pos);
 diff --git a/net/minecraft/world/level/chunk/LevelChunk.java b/net/minecraft/world/level/chunk/LevelChunk.java
-index e78a5ff643ca4b6cec124444798f97babd3c23df..cec4d8ec49601e6c5eb65f8ead7067fee9dca31b 100644
+index 016d0d932f4c30e4b350dff4c692edb56aeda0e6..4cdd64e2f97368a3df24bed7f44b1e8dc8397907 100644
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -128,6 +128,18 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+@@ -127,6 +127,18 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
      private final int maxSection;
      private final BlockState defaultBlockState;
  
@@ -69,7 +69,7 @@ index e78a5ff643ca4b6cec124444798f97babd3c23df..cec4d8ec49601e6c5eb65f8ead7067fe
      @Override
      public final BlockState moonrise$getBlock(final int x, final int y, final int z) {
          return this.getBlockStateFinal(x, y, z);
-@@ -174,6 +186,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+@@ -171,6 +183,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
          final boolean empty = ((Object)this instanceof EmptyLevelChunk);
          this.defaultBlockState = empty ? VOID_AIR_BLOCKSTATE : AIR_BLOCKSTATE;
          // Paper end - get block chunk optimisation
