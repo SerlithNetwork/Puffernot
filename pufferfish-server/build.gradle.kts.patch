@@ -86,8 +86,8 @@
      // Spark
 -    implementation("me.lucko:spark-api:0.1-20240720.200737-2")
 -    implementation("me.lucko:spark-paper:1.10.191")
-+    implementation("me.biquaternions.spark:spark-api:1.10.0")
-+    implementation("me.biquaternions.spark:spark-paper:1.10.0")
++    implementation("me.biquaternions.spark:spark-api:1.10.1")
++    implementation("me.biquaternions.spark:spark-paper:1.10.1")
  }
  
  tasks.jar {
