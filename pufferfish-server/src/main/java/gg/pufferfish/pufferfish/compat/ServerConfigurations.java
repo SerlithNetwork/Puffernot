@@ -42,7 +42,9 @@ public class ServerConfigurations {
         "rcon.password",
         "rcon.ip",
         "feature-seeds",
+        "structure-seeds",
         "world-settings.*.feature-seeds",
+        "world-settings.*.structure-seeds",
         "world-settings.*.seed-*",
         "seed-*"
     };
