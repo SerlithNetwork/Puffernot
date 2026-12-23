@@ -9,10 +9,10 @@ Here we take the same approach as spark, matching the class loader instead of tr
 The `airplane$hasClass` will be kept for historical reasons
 
 diff --git a/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java b/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
-index c53cac5cbaa65a1c984043f69d159118c80fa6dd..f5fdeb2090803f9b5509c88b7dfff56cd09edc75 100644
+index f089e260657e0820f742d57db10674dfaba47583..7c57f785cc6b1c0765154dd748e37f4a56d62495 100644
 --- a/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
 +++ b/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
-@@ -50,6 +50,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
+@@ -52,6 +52,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
      private java.util.logging.Logger logger; // Paper - add field
      private io.papermc.paper.plugin.provider.classloader.PluginClassLoaderGroup classLoaderGroup; // Paper
      public io.papermc.paper.plugin.provider.entrypoint.DependencyContext dependencyContext; // Paper
@@ -20,7 +20,7 @@ index c53cac5cbaa65a1c984043f69d159118c80fa6dd..f5fdeb2090803f9b5509c88b7dfff56c
  
      static {
          ClassLoader.registerAsParallelCapable();
-@@ -208,6 +209,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
+@@ -227,6 +228,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
          throw new ClassNotFoundException(name);
      }
  

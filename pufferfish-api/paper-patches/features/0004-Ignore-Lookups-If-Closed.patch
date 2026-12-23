@@ -5,10 +5,10 @@ Subject: [PATCH] Ignore Lookups If Closed
 
 
 diff --git a/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java b/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
-index f5fdeb2090803f9b5509c88b7dfff56cd09edc75..cd650d238a9d3e2e21ca02eeb8cc8460a7ee0774 100644
+index 7c57f785cc6b1c0765154dd748e37f4a56d62495..0e3405323463231f4775d9885e5d84f0f7283800 100644
 --- a/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
 +++ b/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
-@@ -51,6 +51,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
+@@ -53,6 +53,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
      private io.papermc.paper.plugin.provider.classloader.PluginClassLoaderGroup classLoaderGroup; // Paper
      public io.papermc.paper.plugin.provider.entrypoint.DependencyContext dependencyContext; // Paper
      public JavaPlugin airplane$getPlugin() { return this.plugin; } // Pufferfish - Expose plugin
@@ -16,7 +16,7 @@ index f5fdeb2090803f9b5509c88b7dfff56cd09edc75..cd650d238a9d3e2e21ca02eeb8cc8460
  
      static {
          ClassLoader.registerAsParallelCapable();
-@@ -217,7 +218,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
+@@ -236,7 +237,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
          }
          Class<?> result = classes.get(name);
  
@@ -25,7 +25,7 @@ index f5fdeb2090803f9b5509c88b7dfff56cd09edc75..cd650d238a9d3e2e21ca02eeb8cc8460
              String path = name.replace('.', '/').concat(".class");
              // Add details to zip file errors - help debug classloading
              JarEntry entry;
-@@ -273,6 +274,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
+@@ -292,6 +293,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
              this.setClass(name, result); // Paper
          }
  
@@ -33,7 +33,7 @@ index f5fdeb2090803f9b5509c88b7dfff56cd09edc75..cd650d238a9d3e2e21ca02eeb8cc8460
          return result;
      }
  
-@@ -287,6 +289,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
+@@ -306,6 +308,7 @@ public final class PluginClassLoader extends URLClassLoader implements io.paperm
              // Paper end
              super.close();
          } finally {

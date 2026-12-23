@@ -57,18 +57,18 @@ index ba32d58c33c65b1384baa7616da64f7a4a1f0d1d..7b7da540541d9e54b5f603525e5aaaa7
          if (data == null) {
              return null;
 diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-index 9d2fe63baff47cc95936edcef342bb69a491097d..576e0a24d934abf9db9a1f3407c1917fed1ed625 100644
+index 3c92b76da369fe69fa325c5e4e461624d6563b12..bdcb4b0bf3c07fb9c88a3a69b817b0cafd0584f5 100644
 --- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
 +++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
-@@ -56,7 +56,7 @@ public final class PaperConsole {
+@@ -63,7 +63,7 @@ public final class PaperConsole {
  
      private LineReader buildReader(LineReaderBuilder builder) {
          builder
 -                .appName("Paper")
 +                .appName("Pufferfish") // Pufferfish - Rebrand
                  .variable(LineReader.HISTORY_FILE, PaperCacheDir.moveFromServerRootAndGet(".console_history", "console_history"))
-                 .completer(new ConsoleCommandCompleter(this.server))
-                 .option(LineReader.Option.COMPLETE_IN_WORD, true);
+                 .completer(new ConsoleCommandCompleter(this.server, this.commandView))
+                 .option(LineReader.Option.COMPLETE_IN_WORD, true)
 diff --git a/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java b/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
 index 62db62b354a1134ae74940be67f6074e5d375b8c..6de10e2c55e09820cfa4e5326bf9cdb407325d30 100644
 --- a/src/main/java/io/papermc/paper/PaperServerInternalAPIBridge.java
