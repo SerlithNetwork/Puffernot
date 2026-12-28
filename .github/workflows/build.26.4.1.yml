@@ -40,7 +40,7 @@ jobs:
           git config --global user.name "Github Actions"
 
       - name: Apply Patches
-        run: ./gradlew applyAllPatches --stacktrace
+        run: ./papercutw apply
 
       - name: Create Paperclip Jar
         run: ./gradlew createPaperclipJar --stacktrace

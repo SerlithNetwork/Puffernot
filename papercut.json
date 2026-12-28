@@ -1,0 +1,70 @@
+{
+    "$schema": "papercut/schema.json",
+    "name": "pufferfish",
+    "downloads": {
+        "repositories": [
+            "https://repo.papermc.io/repository/maven-public"
+        ]
+    },
+    "upstream": {
+        "name": "paper",
+        "git": "https://github.com/PaperMC/Paper.git",
+        "commit": "c8d1bd891f4a34196d9ae4e0d6e029eb356df586"
+    },
+    "minecraft": {
+        "patches": "pufferfish-server/minecraft-patches",
+        "output": "pufferfish-server/src/minecraft",
+        "accessTransformers": "build-data/pufferfish.at",
+        "imports": "build-data/dev-imports.txt"
+    },
+    "upstreamDirs": [
+        {
+            "from": "paper-server",
+            "exclude": [
+                "src/minecraft",
+                "patches",
+                "build.gradle.kts"
+            ],
+            "patches": "pufferfish-server/paper-patches",
+            "output": "paper-server"
+        },
+        {
+            "from": "paper-api",
+            "exclude": [
+                "build.gradle.kts"
+            ],
+            "patches": "pufferfish-api/paper-patches",
+            "output": "paper-api"
+        },
+        {
+            "from": "paper-checkstyle",
+            "exclude": [
+                "build.gradle.kts"
+            ],
+            "patches": "pufferfish-checkstyle/paper-patches",
+            "output": "paper-checkstyle"
+        },
+        {
+            "from": ".checkstyle",
+            "patches": "pufferfish-checkstyle/config-patches",
+            "output": ".checkstyle"
+        }
+    ],
+    "upstreamFiles": [
+        {
+            "from": "paper-server/build.gradle.kts",
+            "patch": "pufferfish-server/build.gradle.kts.patch",
+            "output": "pufferfish-server/build.gradle.kts"
+        },
+        {
+            "from": "paper-api/build.gradle.kts",
+            "patch": "pufferfish-api/build.gradle.kts.patch",
+            "output": "pufferfish-api/build.gradle.kts"
+        },
+        {
+            "from": "paper-checkstyle/build.gradle.kts",
+            "patch": "pufferfish-checkstyle/build.gradle.kts.patch",
+            "output": "pufferfish-checkstyle/build.gradle.kts"
+        }
+    ]
+}

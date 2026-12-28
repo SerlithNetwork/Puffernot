@@ -10,11 +10,16 @@ function getCommits() {
     curl -H "Accept: application/vnd.github.v3+json" https://api.github.com/repos/"$1"/compare/"$2"..."$3" | jq -r '.commits[] | "'"$1"'@\(.sha[:8]) \(.commit.message | split("\r\n")[0] | split("\n")[0])" | sub("\\[ci( |-)skip]"; "[ci/skip]")'
 }
 
+# The Paper commit is upstream.commit in papercut.json
+function getPaperCommit() {
+    git diff -- papercut.json | awk -F'"' -v sign="$1" '$0 ~ "^[" sign "][[:space:]]*\"commit\":" {print $4}' | head -n 1
+}
+
 (
 set -e
 PS1="$"
 
-paperHash=$(git diff gradle.properties | awk '/^-paperCommit =/{print $NF}')
+paperHash=$(getPaperCommit "-")
 pufferfishHash=""
 
 TEMP=$(getopt --long paper:,pufferfish: -o "" -- "$@")
@@ -42,7 +47,7 @@ logsuffix=""
 
 # Paper updates
 if [ -n "$paperHash" ]; then
-    newHash=$(git diff gradle.properties | awk '/^+paperCommit =/{print $NF}')
+    newHash=$(getPaperCommit "+")
     paper=$(getCommits "PaperMC/Paper" "$paperHash" $(echo $newHash | grep . -q && echo $newHash || echo "HEAD"))
 
     # Updates found
@@ -71,7 +76,7 @@ fi
 disclaimer="Upstream has released updates that appear to apply and compile correctly"
 log="Updated Upstream ($updated)\n\n${disclaimer}${logsuffix}"
 
-git add gradle.properties
+git add papercut.json papercut.lock
 
 echo -e "$log" | git commit -F -
 
